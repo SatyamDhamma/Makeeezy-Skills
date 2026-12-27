@@ -9,7 +9,7 @@ import java.net.*;
 
 /** Har 15 minute me naye notice dekhta hai aur phone par notification dikhata hai. */
 public class NoticeJob extends JobService {
-  static final String URL_ = "https://firestore.googleapis.com/v1/projects/makeeezy-fee/databases/(default)/documents/makeeezy/sharedState?mask.fieldPaths=fees&mask.fieldPaths=notices&mask.fieldPaths=addon_site.live&key=AIzaSyAEeN4-zaRX96TduVGYz2-R9Zq5Z2fEVV8";
+  static final String URL_ = "https://firestore.googleapis.com/v1/projects/makeeezy-fee/databases/(default)/documents/skills/data/makeeezy/sharedState?mask.fieldPaths=fees&mask.fieldPaths=notices&mask.fieldPaths=addon_site.live&key=AIzaSyAEeN4-zaRX96TduVGYz2-R9Zq5Z2fEVV8";
   static final String CHANNEL = "notices";
 
   // NotificationChannel (Android 8+) reflection se, taaki purane SDK jar se bhi build ho.

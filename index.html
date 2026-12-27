@@ -563,7 +563,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
               <div>
                 <label class="field-label">Class</label>
                 <select id="studentClass">
-                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trader</option><option>Algo Trading</option>
+                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trading</option><option>Algo Trading</option>
                 </select>
               </div>
               <div>
@@ -650,7 +650,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
               <div>
                 <label class="field-label">Class</label>
                 <select id="markClass">
-                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trader</option><option>Algo Trading</option>
+                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trading</option><option>Algo Trading</option>
                 </select>
               </div>
             </div>
@@ -740,7 +740,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
               <div>
                 <label class="field-label">Class</label>
                 <select id="monthlyClass">
-                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trader</option><option>Algo Trading</option>
+                  <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trading</option><option>Algo Trading</option>
                 </select>
               </div>
             </div>
@@ -983,7 +983,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
         <div>
           <label class="field-label">Class</label>
           <select id="registerStudentClass">
-            <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trader</option><option>Algo Trading</option>
+            <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trading</option><option>Algo Trading</option>
           </select>
         </div>
       </div>
@@ -1002,7 +1002,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
         <div>
           <label class="field-label">Class</label>
           <select id="deleteStudentClass">
-            <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trader</option><option>Algo Trading</option>
+            <option value="" selected>-- Choose class --</option><option>Investing</option><option>Trading</option><option>Funded Trading</option><option>Algo Trading</option>
           </select>
         </div>
         <div>
@@ -1040,7 +1040,10 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc as _doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Makeeezy Skills ka apna alag data: sab kuch skills/data ke andar.
+    const doc = (d, ...p) => _doc(d, 'skills', 'data', ...p);
+
 
     const firebaseConfig = {
       apiKey: "AIzaSyAEeN4-zaRX96TduVGYz2-R9Zq5Z2fEVV8",
@@ -1055,7 +1058,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
     const db = getFirestore(app);
     const auth = getAuth(app);
     setPersistence(auth, browserLocalPersistence).catch(() => {});
-    const TEACHERS = { hsogxOrsvUhdJuz886rBUcGL11n1: 'Priyanshu Sir', y5Vmf0MusvWea18YNolUFJIRGgC3: 'Satyam' };
+    const OWNERS = ['satyamdham@gmail.com', 'satyamdhamma@gmail.com'];
     const STATE_DOC = doc(db, "makeeezy", "sharedState");
     const STANDARD_FEE = 700;
     const FIXED_WEEKLY_TOTAL = 30;
@@ -1509,7 +1512,7 @@ addEventListener("offline",set);addEventListener("online",set);set()})();
       if (!cloudReady) return show('Connecting to the cloud, please wait.');
       try {
         const { user } = await signInWithEmailAndPassword(auth, byId('teacherEmail').value.trim(), byId('teacherPass').value);
-        if (!TEACHERS[user.uid] && String(user.email).toLowerCase() !== 'satyamdham@gmail.com') { await signOut(auth); return show('This is not a teacher account.'); }
+        if (!OWNERS.includes(String(user.email).toLowerCase())) { await signOut(auth); return show('This is not a teacher account.'); }
         session = { role: 'teacher', user: 'Admin' };
         localStorage.setItem('mk_all_session', JSON.stringify(session));
         teacherSection = null;
@@ -2959,7 +2962,11 @@ body:has(#payModal.open) .bnav{display:none!important}
 </style>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteField,runTransaction,onSnapshot,collection,addDoc,getDocs,query,where,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc as _doc,getDoc,setDoc,updateDoc,deleteField,runTransaction,onSnapshot,collection as _col,addDoc,getDocs,query,where,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Makeeezy Skills ka apna alag data: sab kuch skills/data ke andar.
+    const doc = (d, ...p) => _doc(d, 'skills', 'data', ...p);
+const collection = (d, ...p) => _col(d, 'skills', 'data', ...p);
+
 
 const db=getFirestore(getApp());
 const STORE=doc(db,"makeeezy","sharedState");
@@ -3192,7 +3199,7 @@ async function chatAI(cls,history,onText){
   }
   throw err;
 }
-function classList(){return ["Investing","Trading","Funded Trader","Algo Trading"]}
+function classList(){return ["Investing","Trading","Funded Trading","Algo Trading"]}
 function openDoubt(st){
   if(!st)return alert("Please sign in again.");
   const own=String(st.cls);
@@ -3289,7 +3296,7 @@ for(const i of document.querySelectorAll('input[type="password"]')){
 const tab=btn("Daily Quiz","role-tab",()=>openQuiz());$("roleTabs").append(tab);
 
 /* ---------- ADMISSION PORTAL ---------- */
-const COURSES=["Investing", "Trading", "Funded Trader", "Algo Trading"];
+const COURSES=["Investing", "Trading", "Funded Trading", "Algo Trading"];
 const PERKS=[["🤖","24/7 Doubt Solver","Stuck even at 10 pm? Your child can type, speak or send a photo and understand at once."],
  ["🎯","Free Daily Quiz","Short daily practice and a leaderboard build a study habit."],
  ["📝","Weekly Test","Weekly checks catch weak areas before the exam, not after."],
@@ -3300,9 +3307,9 @@ function openAdmission(){
   const m=modal("");m.classList.add("adm");let name="";
   const s1=()=>{m.body.innerHTML=`<h3>🎓 Admission Portal</h3><h4>What is your name?</h4><form><input id="an" maxlength="30" required placeholder="Your name" value="${esc(name)}"><button class="btn-gold">Continue ➜</button></form>`;
     m.q("form").onsubmit=e=>{e.preventDefault();name=m.q("#an").value.trim();if(name)s2()}};
-  const s2=()=>{m.body.innerHTML=`<h3>🎓 ${esc(name)}, choose your course</h3><div class="admg"><button type="button" data-c="Trading">📈 Trading Course</button><button type="button" data-c="Investing">💰 Investing Course</button></div>`;
+  const s2=()=>{m.body.innerHTML=`<h3>🎓 ${esc(name)}, choose your course</h3><div class="admg"><button type="button" data-c="Trading">📈 Trading</button><button type="button" data-c="Investing">💰 Investing</button><button type="button" data-c="Funded Trading">🏦 Funded Trading</button><button type="button" data-c="Algo Trading">🤖 Algo Trading</button></div>`;
     for(const b of m.body.querySelectorAll("[data-c]"))b.onclick=()=>s3(b.dataset.c)};
-  const s3=c=>{m.body.innerHTML=`<h3>🎓 ${c} Course</h3><form><input id="ph" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"><input id="ag" type="number" min="15"${c==="Trading"?' max="60"':""} required placeholder="Age (15 or above)"><button class="btn-gold" id="snd">📨 Send Inquiry</button><button type="button" class="btn-secondary" id="bk">⬅ Back</button></form>`;
+  const s3=c=>{m.body.innerHTML=`<h3>🎓 ${c}</h3><form><input id="ph" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"><input id="ag" type="number" min="15"${c!=="Investing"?' max="60"':""} required placeholder="Age (15 or above)"><button class="btn-gold" id="snd">📨 Send Inquiry</button><button type="button" class="btn-secondary" id="bk">⬅ Back</button></form>`;
     m.q("#bk").onclick=s2;
     m.q("form").onsubmit=async e=>{e.preventDefault();const age=+m.q("#ag").value,phone=m.q("#ph").value.replace(/\D/g,"");
       if(age<15||!/^[6-9]\d{9}$/.test(phone))return alert("Enter a valid mobile number and age (15 or more).");
