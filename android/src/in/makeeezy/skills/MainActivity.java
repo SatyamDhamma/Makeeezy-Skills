@@ -1,4 +1,4 @@
-package in.makeeezy.academy;
+package in.makeeezy.skills;
 
 import android.Manifest;
 import android.app.Activity;
@@ -10,7 +10,7 @@ import android.provider.MediaStore;
 import android.webkit.*;
 
 public class MainActivity extends Activity {
-  static final String HOME = "https://apploginpm-web.github.io/makeeezy-portal/";
+  static final String HOME = "https://satyamdhamma.github.io/Makeeezy-Skills/";
   private WebView web;
   private ValueCallback<Uri[]> files;
   private Uri photo;

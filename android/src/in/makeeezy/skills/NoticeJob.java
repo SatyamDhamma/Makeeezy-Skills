@@ -1,4 +1,4 @@
-package in.makeeezy.academy;
+package in.makeeezy.skills;
 
 import android.app.*;
 import android.app.job.*;
@@ -15,7 +15,7 @@ public class NoticeJob extends JobService {
   // NotificationChannel (Android 8+) reflection se, taaki purane SDK jar se bhi build ho.
   static void channel(Context c) throws Exception {
     Class<?> k = Class.forName("android.app.NotificationChannel");
-    Object ch = k.getConstructor(String.class, CharSequence.class, int.class).newInstance(CHANNEL, "Academy Notices", 4);
+    Object ch = k.getConstructor(String.class, CharSequence.class, int.class).newInstance(CHANNEL, "Makeeezy Notices", 4);
     k.getMethod("enableVibration", boolean.class).invoke(ch, true);
     k.getMethod("setLockscreenVisibility", int.class).invoke(ch, Notification.VISIBILITY_PUBLIC);
     NotificationManager.class.getMethod("createNotificationChannel", k).invoke(c.getSystemService(Context.NOTIFICATION_SERVICE), ch);
@@ -88,7 +88,7 @@ public class NoticeJob extends JobService {
     } finally { h.disconnect(); }
     p.edit().putString("upd", today).apply();
     if (new JSONObject(out.toString("UTF-8")).optInt("code") <= c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode) return;
-    PendingIntent open = PendingIntent.getActivity(c, 2, new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(MainActivity.HOME + "apk/MakeeezyAcademy.apk")), 0x04000000);
+    PendingIntent open = PendingIntent.getActivity(c, 2, new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(MainActivity.HOME + "apk/MakeeezySkills.apk")), 0x04000000);
     ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(9, builder(c)
         .setSmallIcon(R.drawable.ic_stat).setContentTitle("App update available").setContentText("Tap to download the new version.")
         .setContentIntent(open).setAutoCancel(true).build());
